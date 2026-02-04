@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Details | Akola Restaurant Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .detail-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+        
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+        
+        .business-detail-card {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .business-header {
+            border-bottom: 2px solid var(--gray-medium);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .business-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .business-title h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-right: 2rem;
+        }
+        
+        .business-category {
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+        
+        .detail-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+        
+        .detail-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--gray-medium);
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .detail-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            flex: 0 0 150px;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .contact-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .contact-btn.secondary {
+            background: var(--gray-medium);
+        }
+        
+        .contact-btn.secondary:hover {
+            background: var(--gray-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .business-title {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .detail-label {
+                flex: 0 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Akola Restaurant Guide</h1>
+            </div>
+            <p class="tagline">Business Details</p>
+        </div>
+    </header>
+
+    <main class="detail-container">
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Listings
+        </a>
+        
+        <!-- Business Detail Card -->
+        <div class="business-detail-card" id="businessDetail">
+            <div class="business-header">
+                <div class="business-title">
+                    <h1 id="businessName">Loading...</h1>
+                    <div class="business-category" id="businessCategory"></div>
+                </div>
+                <div id="businessRating"></div>
+            </div>
+            
+            <div class="detail-section">
+                <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+                <div class="detail-content">
+                    <div class="detail-row">
+                        <div class="detail-label">Address:</div>
+                        <div class="detail-value" id="businessAddress"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Opening Hours:</div>
+                        <div class="detail-value" id="businessHours"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Location:</div>
+                        <div class="detail-value" id="businessLocation"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+                <div class="detail-content">
+                    <div class="detail-row">
+                        <div class="detail-label">Phone:</div>
+                        <div class="detail-value" id="businessPhone"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Email:</div>
+                        <div class="detail-value" id="businessEmail"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Website:</div>
+                        <div class="detail-value" id="businessWebsite"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-section" id="socialMediaSection" style="display: none;">
+                <h3><i class="fas fa-share-alt"></i> Social Media</h3>
+                <div class="detail-content">
+                    <div class="contact-buttons" id="socialMediaButtons"></div>
+                </div>
+            </div>
+            
+            <div class="contact-buttons">
+                <a href="#" class="contact-btn" id="mapLink" target="_blank">
+                    <i class="fas fa-map-marked-alt"></i> View on Map
+                </a>
+                <a href="tel:" class="contact-btn secondary" id="callLink">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+                <a href="#" class="contact-btn secondary" id="websiteLink" target="_blank">
+                    <i class="fas fa-globe"></i> Visit Website
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="businesses.js"></script>
+    <script>
+        // Get business ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const businessId = urlParams.get('id');
+        
+        // Load business details
+        function loadBusinessDetails() {
+            const business = businesses.find(b => b.id === businessId);
+            
+            if (!business) {
+                document.getElementById('businessDetail').innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                        <h2>Business Not Found</h2>
+                        <p>The requested business could not be found.</p>
+                        <a href="index.html" class="back-button" style="margin-top: 2rem;">
+                            <i class="fas fa-arrow-left"></i> Back to Listings
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Update basic information
+            document.getElementById('businessName').textContent = business.name;
+            document.getElementById('businessCategory').textContent = business.category;
+            document.getElementById('businessAddress').textContent = business.address;
+            document.getElementById('businessHours').textContent = business.openHours || 'Not specified';
+            document.getElementById('businessLocation').textContent = `Lat: ${business.latitude}, Long: ${business.longitude}`;
+            
+            // Update contact information
+            document.getElementById('businessPhone').textContent = business.phone || 'Not available';
+            document.getElementById('businessEmail').textContent = business.emails || 'Not available';
+            document.getElementById('businessWebsite').innerHTML = business.website 
+                ? `<a href="${business.website}" target="_blank">${business.website}</a>` 
+                : 'Not available';
+            
+            // Update rating
+            if (business.rating) {
+                document.getElementById('businessRating').innerHTML = `
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>${business.rating}</span>
+                        ${business.ratingInfo ? `<span class="rating-info">${business.ratingInfo}</span>` : ''}
+                    </div>
+                `;
+            }
+            
+            // Update social media
+            let socialLinks = {};
+            if (business.socialMedias) {
+                try {
+                    socialLinks = JSON.parse(business.socialMedias);
+                } catch (e) {
+                    console.log('Error parsing social media JSON:', e);
+                }
+            }
+            
+            // Add individual social media links if they exist
+            if (business.facebook) socialLinks.facebook = business.facebook;
+            if (business.instagram) socialLinks.instagram = business.instagram;
+            if (business.twitter) socialLinks.twitter = business.twitter;
+            
+            const socialButtons = document.getElementById('socialMediaButtons');
+            const socialMediaSection = document.getElementById('socialMediaSection');
+            
+            if (Object.keys(socialLinks).length > 0) {
+                socialMediaSection.style.display = 'block';
+                
+                for (const [platform, url] of Object.entries(socialLinks)) {
+                    let icon = 'fas fa-share-alt';
+                    let platformName = platform;
+                    
+                    switch(platform.toLowerCase()) {
+                        case 'facebook': icon = 'fab fa-facebook'; break;
+                        case 'instagram': icon = 'fab fa-instagram'; break;
+                        case 'twitter': icon = 'fab fa-twitter'; break;
+                        case 'youtube': icon = 'fab fa-youtube'; break;
+                        case 'linkedin': icon = 'fab fa-linkedin'; break;
+                    }
+                    
+                    const button = document.createElement('a');
+                    button.href = url;
+                    button.className = 'contact-btn secondary';
+                    button.target = '_blank';
+                    button.innerHTML = `<i class="${icon}"></i> ${platformName.charAt(0).toUpperCase() + platformName.slice(1)}`;
+                    socialButtons.appendChild(button);
+                }
+            }
+            
+            // Update action links
+            const mapLink = document.getElementById('mapLink');
+            const callLink = document.getElementById('callLink');
+            const websiteLink = document.getElementById('websiteLink');
+            
+            if (business.mapUrl) {
+                mapLink.href = business.mapUrl;
+            } else {
+                mapLink.style.display = 'none';
+            }
+            
+            if (business.phone) {
+                callLink.href = `tel:${business.phone.replace(/\s/g, '')}`;
+            } else {
+                callLink.style.display = 'none';
+            }
+            
+            if (business.website) {
+                websiteLink.href = business.website;
+            } else {
+                websiteLink.style.display = 'none';
+            }
+            
+            // Update page title
+            document.title = `${business.name} | Akola Restaurant Guide`;
+        }
+        
+        // Load details when page loads
+        document.addEventListener('DOMContentLoaded', loadBusinessDetails);
+    </script>
+</body>
+</html>

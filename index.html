@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akola Restaurant Directory | Find Best Places to Eat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Akola Restaurant Guide</h1>
+            </div>
+            <p class="tagline">Discover 50+ restaurants in Akola, Maharashtra</p>
+            
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="themeSwitch">
+                        <span class="slider"></span>
+                    </label>
+                    <i class="fas fa-sun"></i>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search restaurants...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <!-- Hero Section with Image -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Discover Akola's Finest Dining Experiences</h2>
+                <p>Explore 50+ restaurants, cafes, and hotels in Akola, Maharashtra</p>
+                <a href="#businessesGrid" class="hero-btn">
+                    <i class="fas fa-chevron-down"></i> Browse Restaurants
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-group">
+                <h3><i class="fas fa-filter"></i> Filter by Category:</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-category="all">All Restaurants</button>
+                    <button class="filter-btn" data-category="Restaurant">Restaurants</button>
+                    <button class="filter-btn" data-category="Hotel">Hotels</button>
+                    <button class="filter-btn" data-category="Cafe">Cafes</button>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <span><i class="fas fa-store"></i> <span id="totalCount">50</span> Businesses</span>
+                <span><i class="fas fa-map-marker-alt"></i> Akola, Maharashtra</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-info">
+            <h2><i class="fas fa-list"></i> Restaurant Directory</h2>
+            <p>Browse through our curated list of dining spots in Akola</p>
+        </div>
+
+        <!-- Business Cards Grid -->
+        <div class="businesses-grid" id="businessesGrid">
+            <!-- Cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be dynamically generated -->
+            </div>
+            
+            <div class="page-info-display">
+                Showing <span id="currentPage">1</span> of <span id="totalPages">5</span> pages
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Akola Restaurant Guide</h3>
+                    <p>Your trusted guide to the best dining experiences in Akola, Maharashtra.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" class="footer-link">Home</a>
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Akola, Maharashtra</p>
+                    <p><i class="fas fa-envelope"></i> info@akoladining.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Akola Restaurant Guide. All rights reserved.</p>
+                <p>Data sourced from local business listings</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="businesses.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
